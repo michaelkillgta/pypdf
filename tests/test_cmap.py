@@ -980,12 +980,34 @@ def test_get_encoding__unicode_glyph_names(glyph_name, expected):
         ("/uniZZZZ", "/uniZZZZ"),
         ("/u110000", "/u110000"),
     ],
+    ids=[
+        "ligature-f-i",
+        "ligature-f-b",
+        "exact-table-match-keeps-suffix",
+        "underscore-separated-letters",
+        "drop-suffix-letter",
+        "drop-suffix-digit-name",
+        "drop-suffix-then-split-ligature",
+        "uni-name-with-suffix",
+        "uni-multiple-bmp-values",
+        "u-name-with-suffix",
+        "mixed-uni-and-u-components",
+        "u-name-too-short",
+        "uni-surrogate-rejected",
+        "unmapped-component-keeps-raw-name",
+        "agl-section-3-composite-example",
+        "agl-section-3-surrogate-pair-rejected",
+        "empty-name-after-suffix-drop",
+        "uni-invalid-hex-digits",
+        "u-value-above-max-unicode",
+    ],
 )
 def test_get_encoding__glyph_names_with_suffixes_and_ligatures(glyph_name, expected):
     """
     Glyph names are mapped per the Adobe Glyph List Specification, version 2.9, section 2.
 
-    See ISO 32000-2:2020, 9.10.2.
+    See ISO 32000-2:2020, 9.10.2 and
+    https://github.com/adobe-type-tools/agl-specification.
     """
     encoding, _ = get_encoding(
         _generate_font_with_differences(ArrayObject([NumberObject(65), NameObject(glyph_name)]))
